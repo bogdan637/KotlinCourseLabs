@@ -57,7 +57,14 @@ package lab1.task2
  */
 
 internal fun printPyramid(level: Int) {
-    TODO("Implement me!!!")
+    require(level in 1..15) { "Level must be between 1 and 15." }
+
+    val width = 2 * level - 1
+    for (i in 0 until level) {
+        val stars = 2 * i + 1
+        val padding = (width - stars) / 2
+        println(" ".repeat(padding) + "*".repeat(stars) + " ".repeat(padding))
+    }
 }
 
 fun main() {
