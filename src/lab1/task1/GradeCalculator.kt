@@ -40,7 +40,18 @@ import java.util.Scanner
  */
 
 internal fun calculateGrade(score: Int): Int {
-    TODO("Implement me!!!")
+    if (score < 0 || score > 100) {
+        throw IllegalArgumentException("Invalid score. Please enter a score between 0 and 100.")
+    }
+
+    return when {
+        score >= 91 -> 10
+        score >= 81 -> 9
+        score >= 71 -> 8
+        score >= 61 -> 7
+        score >= 51 -> 6
+        else -> throw IllegalArgumentException("Score too low to receive a passing grade.")
+    }
 }
 
 fun main() {
